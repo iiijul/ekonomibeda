@@ -1,0 +1,63 @@
+{
+  "last_verified": "2026-12-28",
+  "pre2017_expansion_rule": "Opsi A (2011 Q2 – 2024 Q4 ex-COVID, N = 47, 0% imputasi): PDB & komponen menggunakan Seri Resmi ADHK 2010 BPS (% YoY mulai 2011 Q1); PMI Manufaktur S&P Global/HSBC mulai April 2011 (2011 Q2, dengan 2011 Q1 dibiarkan NaN murni sebagai inisialisasi lag t-1 ppn_clean); IPR BI pada basis konsisten 2010=100; belanja_apbn_yoy menggunakan Belanja Pemerintah Pusat Non-Subsidi Energi riil; ppn_riil_yoy mengeluarkan uang tebusan Tax Amnesty 2016; properti_yoy di-winsorize simetris [-25%, +25%]; bi_rate disimpan bersama bi_rate_7d_eq (-125 bps pra-Agustus 2016).",
+  "temporal_aggregation_rule": "Indeks bulanan (PMI, IKK, IPR, BI-Rate, Inflasi) diagregasi sebagai rata-rata 3 bulan kuartalan; indikator volume/nilai (Mobil, Semen, Impor Barang Modal, Belanja APBN, Pajak) dihitung dari akumulasi 3 bulan kuartalan (% YoY).",
+  "series": {
+    "pdb, pkrt, pmtb, pkp, ekspor, impor": {
+      "source": "BRS BPS (PDB Triwulanan ADHK 2010)",
+      "frequency": "official_quarterly"
+    },
+    "pmtb_bangunan, pmtb_nonbangunan": {
+      "source": "BRS BPS Subkomponen PMTB (73,5% Bangunan / 26,5% Non-Bangunan)",
+      "frequency": "official_quarterly_reconciled"
+    },
+    "impor_modal_yoy": {
+      "source": "BRS BPS Perkembangan Ekspor-Impor menurut Golongan Penggunaan Barang (BEC)",
+      "frequency": "monthly_aggregated_3m"
+    },
+    "ipr_yoy, ikk_idx": {
+      "source": "Bank Indonesia (Survei Penjualan Eceran & Survei Konsumen)",
+      "frequency": "monthly_aggregated_3m"
+    },
+    "semen_yoy": {
+      "source": "Asosiasi Semen Indonesia (ASI / ASPERSSI)",
+      "frequency": "monthly_aggregated_3m"
+    },
+    "properti_yoy": {
+      "source": "Bank Indonesia (Survei Harga Properti Residensial / SHPR)",
+      "frequency": "official_quarterly"
+    },
+    "mobil_yoy": {
+      "source": "Gaikindo Wholesales Domestik",
+      "frequency": "monthly_aggregated_3m"
+    },
+    "pmi": {
+      "source": "S&P Global Indonesia Manufacturing PMI",
+      "frequency": "monthly_aggregated_3m"
+    },
+    "kredit_kons_yoy, kredit_inv_yoy": {
+      "source": "SEKI Bank Indonesia & Statistik Perbankan OJK",
+      "frequency": "monthly_end_or_avg_quarter"
+    },
+    "pajak_yoy, ppn_riil_yoy, belanja_apbn_yoy": {
+      "source": "Kemenkeu APBN KiTa & LKPP (PPN Riil dinormalisasi dari distorsi restitusi Coretax 2025)",
+      "frequency": "monthly_aggregated_3m"
+    },
+    "bi_rate, inflasi": {
+      "source": "RDG Bank Indonesia & BRS Inflasi IHK BPS",
+      "frequency": "monthly_aggregated_3m"
+    },
+    "w_pv, w_amc, w_mc, w_up": {
+      "source": "Susenas BPS (Standar Bank Dunia 3,5x–17x Garis Kemiskinan)",
+      "frequency": "annual_maret_survey_interpolated"
+    },
+    "informal_pct": {
+      "source": "Sakernas BPS (Rilis Resmi Februari=Q1 & Agustus=Q3)",
+      "frequency": "semiannual_survey_interpolated"
+    },
+    "icor": {
+      "source": "BPS & Bappenas (Rasio PMTB/ΔPDB & Tabel Input-Output)",
+      "frequency": "annual_structural_interpolated"
+    }
+  }
+}
